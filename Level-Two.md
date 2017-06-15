@@ -82,11 +82,11 @@ Vector3 movement = transform.position;
 movement.x += 3; // increments the x-value
 
 void OnCollisionEnter2D(Collision2D col){    // the col object refers to the object that someone is going to collide into
-   Destroy(col.gameObject);
+   Destroy(col.gameObject, time); // time refers to how long someone should wait until after
 }
 
 void OnTriggerEnter2D(Collision2D){
-   Destroy(col.gameObject);
+   Destroy(col.gameObject, time);
 }
 ```
 
