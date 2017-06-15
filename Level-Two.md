@@ -69,7 +69,7 @@ gridObj = GameObject.Find("The Map").GetComponent<Grid> (); //You'll need to fig
 Destroy(gameObject, int afterSomeSeconds); // this function is used to get rid of an object
 
 Vector3 move = new Vector3(x, y, z);
-Vector2 move = new Vecto2(x, y);
+Vector2 move = new Vector2(x, y);
 
 transform.Translate(Vector3); // or Vector2 can be passed or Translate(x, y, z);
 transform.Rotate(Vector3);
@@ -79,3 +79,14 @@ transform.position.x; // can get x, y, or z
 
 Vector3 movement = transform.position;
 movement.x += 3; // increments the x-value
+
+void OnCollisionEnter2D(Collision2D col){    // the col object refers to the object that someone is going to collide into
+   Destroy(col.gameObject);
+}
+
+void OnTriggerEnter2D(Collision2D){
+   Destroy(col.gameObject);
+}
+
+// difference between OnTriggerEnter2D and OnCollisionEnter2D is that the trigger allows for the object that script is //attached to travel through object, while OnCollideEnter2D bumps into an object and is blocked until the object is gone, or //this can be used as a barrier prompting the object to do something else
+// THIS IS FOR THE GAMEOBJECT THAT IT IS ATTACHED TO, NOT THE OBJECT COLLIDED INTO, FOR THAT USE col
