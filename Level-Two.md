@@ -66,6 +66,7 @@ gridObj = GameObject.Find("The Map").GetComponent<Grid> (); //You'll need to fig
 ```
 **BEGINNER UNITY TIP:** Public variables will show up automatically in the Inspector. Private, protected, and const variables will NOT unless you do a bit of magic.
 
+```csharp
 Destroy(gameObject, int afterSomeSeconds); // this function is used to get rid of an object
 
 Vector3 move = new Vector3(x, y, z);
@@ -87,6 +88,7 @@ void OnCollisionEnter2D(Collision2D col){    // the col object refers to the obj
 void OnTriggerEnter2D(Collision2D){
    Destroy(col.gameObject);
 }
+```
 
 // difference between OnTriggerEnter2D and OnCollisionEnter2D is that the trigger allows for the object that script is //attached to travel through object, while OnCollideEnter2D bumps into an object and is blocked until the object is gone, or //this can be used as a barrier prompting the object to do something else
 // THIS IS FOR THE GAMEOBJECT THAT IT IS ATTACHED TO, NOT THE OBJECT COLLIDED INTO, FOR THAT USE col
