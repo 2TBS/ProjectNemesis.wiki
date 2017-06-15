@@ -45,7 +45,9 @@ public class FireTower : MonoBehaviour { //Colon reads as "of type". It is equiv
 
 	// Use this for initialization (DO NOT USE CONSTRUCTORS! They will NOT be called. Also NEVER use "new" to instantiate GameObjects. Unity handles this using the method GameObject.Instantiate(). Read up on this and more using the Unity Scripting Reference.
 
-	void Start () {
+        public int num;
+        public float num2 = 4f; //need to add 'f' at the end of a number
+	void Start () {  //called once at the beginning
 		
 	}
 	
@@ -64,7 +66,16 @@ gridObj = GameObject.Find("The Map").GetComponent<Grid> (); //You'll need to fig
 ```
 **BEGINNER UNITY TIP:** Public variables will show up automatically in the Inspector. Private, protected, and const variables will NOT unless you do a bit of magic.
 
+Destroy(gameObject, int afterSomeSeconds); // this function is used to get rid of an object
 
+Vector3 move = new Vector3(x, y, z);
+Vector2 move = new Vecto2(x, y);
 
+transform.Translate(Vector3); // or Vector2 can be passed or Translate(x, y, z);
+transform.Rotate(Vector3);
+transform.position.x; // can get x, y, or z
 
+//when using position, you need to set it to a Vector object before you can change it:
 
+Vector3 movement = transform.position;
+movement.x += 3; // increments the x-value
